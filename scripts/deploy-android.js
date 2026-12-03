@@ -84,8 +84,8 @@ try {
   console.log('');
   console.log('Starting app...');
   const launchCmd = ADB_DEVICE
-    ? `"${adb}" -s "${ADB_DEVICE}" shell am start -n com.pixvox/.MainActivity`
-    : `"${adb}" shell am start -n com.pixvox/.MainActivity`;
+    ? `"${adb}" -s "${ADB_DEVICE}" shell am start -n com.petrockstudios.pixvox/.MainActivity`
+    : `"${adb}" shell am start -n com.petrockstudios.pixvox/.MainActivity`;
   
   execSync(launchCmd, { stdio: 'inherit' });
   

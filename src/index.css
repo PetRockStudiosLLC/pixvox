@@ -3,25 +3,37 @@
 @tailwind utilities;
 
 :root {
-  --blender-bg: #1d1d1d;
-  --blender-panel: #2d2d2d;
-  --blender-panel-header: #353535;
-  --blender-panel-hover: #3f3f3f;
-  --blender-panel-active: #4a4a4a;
-  --blender-border: #1a1a1a;
-  --blender-border-light: #444444;
-  --blender-text: #cccccc;
-  --blender-text-dim: #888888;
-  --blender-text-bright: #eeeeee;
-  --blender-accent: #4a9eff;
-  --blender-accent-hover: #5aabff;
-  --blender-accent-dim: #2a7ecf;
-  --blender-warning: #e67e22;
-  --blender-danger: #e74c3c;
-  --blender-success: #2ecc71;
-  --radius-sm: 3px;
-  --radius-md: 4px;
-  --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.3);
+  /* PetRockStudios brand tokens. Source of truth: PRS-Website src/index.css.
+     Editor surfaces are the deep ink purple; text is the brand cream; the accent is
+     the studio orange. Values are copied from the live site, not invented. */
+  --prs-ink: #1d0b33; /* brand ink — also the panel surface */
+  --prs-bg: #130a1f; /* app background, one step below the ink */
+  --prs-panel: #1d0b33;
+  --prs-panel-header: #26103f;
+  --prs-panel-hover: #301650;
+  --prs-panel-active: #3d1d66;
+  --prs-border: #2e1650;
+  --prs-border-light: #4a3a6b;
+  --prs-text: #fff3d6; /* brand cream */
+  --prs-text-dim: #a58fc4;
+  --prs-text-bright: #ffffff;
+  --prs-accent: #ff7a18; /* brand orange */
+  --prs-accent-hover: #ffa53d;
+  --prs-accent-dim: #d9530a;
+  --prs-warning: #ffce00;
+  --prs-danger: #ff5a5a;
+  --prs-success: #7de22b; /* brand slime */
+  --prs-pink: #ff3da6;
+  --prs-purple: #8b47e8;
+
+  --font-display: 'Bungee', 'Impact', 'Arial Black', sans-serif;
+  --font-retro: 'Baloo 2', 'Trebuchet MS', 'Tahoma', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-subtle: 0 1px 3px rgba(8, 3, 16, 0.45);
 }
 
 html, body {
@@ -33,12 +45,13 @@ html, body {
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'Roboto', sans-serif;
+  font-family: var(--font-retro);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: var(--blender-bg);
-  color: var(--blender-text);
-  font-size: 12px;
+  background-color: var(--prs-bg);
+  color: var(--prs-text);
+  font-size: 13px;
+  font-weight: 500;
   user-select: none;
 }
 
@@ -56,82 +69,82 @@ body.ctrl-pressed canvas {
 }
 
 @layer components {
-  .blender-panel {
-    background-color: var(--blender-panel);
-    border: 1px solid var(--blender-border);
+  .prs-panel {
+    background-color: var(--prs-panel);
+    border: 1px solid var(--prs-border);
   }
 
-  .blender-panel-header {
-    background-color: var(--blender-panel-header);
-    border-bottom: 1px solid var(--blender-border);
+  .prs-panel-header {
+    background-color: var(--prs-panel-header);
+    border-bottom: 1px solid var(--prs-border);
     padding: 6px 8px;
     font-weight: 600;
-    font-size: 11px;
+    font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    color: var(--blender-text-dim);
+    color: var(--prs-text-dim);
   }
 
-  .blender-btn {
-    background-color: var(--blender-panel);
-    border: 1px solid var(--blender-border);
-    color: var(--blender-text);
+  .prs-btn {
+    background-color: var(--prs-panel);
+    border: 1px solid var(--prs-border);
+    color: var(--prs-text);
     padding: 4px 8px;
     border-radius: var(--radius-sm);
-    font-size: 11px;
+    font-size: 12px;
     transition: all 0.1s ease;
     cursor: pointer;
   }
 
-  .blender-btn:hover {
-    background-color: var(--blender-panel-hover);
-    border-color: var(--blender-border-light);
+  .prs-btn:hover {
+    background-color: var(--prs-panel-hover);
+    border-color: var(--prs-border-light);
   }
 
-  .blender-btn:active {
-    background-color: var(--blender-panel-active);
+  .prs-btn:active {
+    background-color: var(--prs-panel-active);
   }
 
-  .blender-btn-active {
-    background-color: var(--blender-accent-dim);
-    border-color: var(--blender-accent);
-    color: var(--blender-text-bright);
+  .prs-btn-active {
+    background-color: var(--prs-accent-dim);
+    border-color: var(--prs-accent);
+    color: var(--prs-text-bright);
   }
 
-  .blender-btn-accent {
-    background-color: var(--blender-accent-dim);
-    border-color: var(--blender-accent);
-    color: var(--blender-text-bright);
+  .prs-btn-accent {
+    background-color: var(--prs-accent-dim);
+    border-color: var(--prs-accent);
+    color: var(--prs-text-bright);
   }
 
-  .blender-btn-accent:hover {
-    background-color: var(--blender-accent);
+  .prs-btn-accent:hover {
+    background-color: var(--prs-accent);
   }
 
-  .blender-input {
-    background-color: var(--blender-bg);
-    border: 1px solid var(--blender-border);
-    color: var(--blender-text);
+  .prs-input {
+    background-color: var(--prs-bg);
+    border: 1px solid var(--prs-border);
+    color: var(--prs-text);
     padding: 4px 6px;
     border-radius: var(--radius-sm);
-    font-size: 11px;
+    font-size: 12px;
     outline: none;
     transition: border-color 0.1s ease;
   }
 
-  .blender-input:focus {
-    border-color: var(--blender-accent);
+  .prs-input:focus {
+    border-color: var(--prs-accent);
   }
 
-  .blender-section {
-    border-bottom: 1px solid var(--blender-border);
+  .prs-section {
+    border-bottom: 1px solid var(--prs-border);
     padding: 8px;
   }
 
-  .blender-section-title {
-    font-size: 11px;
+  .prs-section-title {
+    font-size: 12px;
     font-weight: 600;
-    color: var(--blender-text-dim);
+    color: var(--prs-text-dim);
     text-transform: uppercase;
     letter-spacing: 0.3px;
     margin-bottom: 6px;
@@ -142,11 +155,11 @@ body.ctrl-pressed canvas {
     user-select: none;
   }
 
-  .blender-section-title:hover {
-    color: var(--blender-text);
+  .prs-section-title:hover {
+    color: var(--prs-text);
   }
 
-  .blender-icon-btn {
+  .prs-icon-btn {
     width: 28px;
     height: 28px;
     display: flex;
@@ -155,26 +168,26 @@ body.ctrl-pressed canvas {
     background: transparent;
     border: 1px solid transparent;
     border-radius: var(--radius-sm);
-    color: var(--blender-text-dim);
+    color: var(--prs-text-dim);
     cursor: pointer;
     transition: all 0.1s ease;
   }
 
-  .blender-icon-btn:hover {
-    background-color: var(--blender-panel-hover);
-    border-color: var(--blender-border-light);
-    color: var(--blender-text);
+  .prs-icon-btn:hover {
+    background-color: var(--prs-panel-hover);
+    border-color: var(--prs-border-light);
+    color: var(--prs-text);
   }
 
-  .blender-icon-btn-active {
-    background-color: var(--blender-accent-dim);
-    border-color: var(--blender-accent);
-    color: var(--blender-text-bright);
+  .prs-icon-btn-active {
+    background-color: var(--prs-accent-dim);
+    border-color: var(--prs-accent);
+    color: var(--prs-text-bright);
   }
 
-  .blender-topbar {
-    background-color: var(--blender-panel-header);
-    border-bottom: 1px solid var(--blender-border);
+  .prs-topbar {
+    background-color: var(--prs-panel-header);
+    border-bottom: 1px solid var(--prs-border);
     height: 27px;
     display: flex;
     align-items: center;
@@ -182,23 +195,23 @@ body.ctrl-pressed canvas {
     gap: 4px;
   }
 
-  .blender-statusbar {
-    background-color: var(--blender-panel-header);
-    border-top: 1px solid var(--blender-border);
+  .prs-statusbar {
+    background-color: var(--prs-panel-header);
+    border-top: 1px solid var(--prs-border);
     height: 24px;
     display: flex;
     align-items: center;
     padding: 0 8px;
     gap: 12px;
-    font-size: 11px;
-    color: var(--blender-text-dim);
+    font-size: 12px;
+    color: var(--prs-text-dim);
   }
 
-  .blender-workspace-tab {
+  .prs-workspace-tab {
     padding: 4px 12px;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 500;
-    color: var(--blender-text-dim);
+    color: var(--prs-text-dim);
     background: transparent;
     border: 1px solid transparent;
     border-radius: var(--radius-sm);
@@ -206,50 +219,50 @@ body.ctrl-pressed canvas {
     transition: all 0.1s ease;
   }
 
-  .blender-workspace-tab:hover {
-    color: var(--blender-text);
-    background-color: var(--blender-panel-hover);
+  .prs-workspace-tab:hover {
+    color: var(--prs-text);
+    background-color: var(--prs-panel-hover);
   }
 
-  .blender-workspace-tab-active {
-    color: var(--blender-text-bright);
-    background-color: var(--blender-panel-hover);
-    border-color: var(--blender-border-light);
+  .prs-workspace-tab-active {
+    color: var(--prs-text-bright);
+    background-color: var(--prs-panel-hover);
+    border-color: var(--prs-border-light);
   }
 
-  .blender-viewport {
+  .prs-viewport {
     background-color: #1a1a1a;
     position: relative;
     overflow: hidden;
   }
 
-  .blender-slider {
+  .prs-slider {
     -webkit-appearance: none;
     appearance: none;
     height: 4px;
-    background: var(--blender-bg);
+    background: var(--prs-bg);
     border-radius: 2px;
     outline: none;
   }
 
-  .blender-slider::-webkit-slider-thumb {
+  .prs-slider::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background: var(--blender-accent);
+    background: var(--prs-accent);
     cursor: pointer;
-    border: 2px solid var(--blender-panel);
+    border: 2px solid var(--prs-panel);
   }
 
-  .blender-slider::-moz-range-thumb {
+  .prs-slider::-moz-range-thumb {
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background: var(--blender-accent);
+    background: var(--prs-accent);
     cursor: pointer;
-    border: 2px solid var(--blender-panel);
+    border: 2px solid var(--prs-panel);
   }
 }
 
@@ -340,14 +353,14 @@ body.ctrl-pressed canvas {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--blender-panel);
+  background: var(--prs-panel);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--blender-panel-hover);
+  background: var(--prs-panel-hover);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--blender-panel-active);
+  background: var(--prs-panel-active);
 }

@@ -108,7 +108,7 @@ const PaletteManager: React.FC<PaletteManagerProps> = ({ currentColors, onLoadPa
               max={16}
               value={generateCount}
               onChange={(e) => setGenerateCount(parseInt(e.target.value))}
-              className="flex-1 blender-slider"
+              className="flex-1 prs-slider"
             />
             <span className="text-[10px] text-accent w-4 text-center font-mono">{generateCount}</span>
           </div>

@@ -60,7 +60,7 @@ const ToolPanel: React.FC<ToolPanelProps> = ({ brush, onBrushChange, onCanvasRes
           title="Color"
         />
         <div className="flex-1" />
-        <button onClick={onToggle} className="blender-icon-btn p-1" title="Expand panel">
+        <button onClick={onToggle} className="prs-icon-btn p-1" title="Expand panel">
           <IconExpand size={12} />
         </button>
       </div>
@@ -71,7 +71,7 @@ const ToolPanel: React.FC<ToolPanelProps> = ({ brush, onBrushChange, onCanvasRes
     <div className="w-56 bg-panel border-r border-border flex flex-col flex-shrink-0 overflow-hidden">
       <div className="flex items-center justify-between px-2 py-1.5 border-b border-border">
         <span className="text-xs font-semibold text-text-dim uppercase tracking-wider">Tools</span>
-        <button onClick={onToggle} className="blender-icon-btn p-0.5" title="Collapse panel">
+        <button onClick={onToggle} className="prs-icon-btn p-0.5" title="Collapse panel">
           <IconCollapse size={12} />
         </button>
       </div>
@@ -118,7 +118,7 @@ const ToolPanel: React.FC<ToolPanelProps> = ({ brush, onBrushChange, onCanvasRes
                     max={32}
                     value={brush.size}
                     onChange={(e) => onBrushChange({ ...brush, size: parseInt(e.target.value) })}
-                    className="flex-1 blender-slider"
+                    className="flex-1 prs-slider"
                   />
                   <span className="text-[10px] text-accent w-6 text-center">{brush.size}</span>
                 </div>
@@ -149,7 +149,7 @@ const ToolPanel: React.FC<ToolPanelProps> = ({ brush, onBrushChange, onCanvasRes
                     max={100}
                     value={Math.round((brush.blurStrength ?? 0.5) * 100)}
                     onChange={(e) => onBrushChange({ ...brush, blurStrength: parseInt(e.target.value) / 100 })}
-                    className="flex-1 blender-slider"
+                    className="flex-1 prs-slider"
                   />
                   <span className="text-[10px] text-accent w-6 text-center">
                     {Math.round((brush.blurStrength ?? 0.5) * 100)}%
@@ -167,7 +167,7 @@ const ToolPanel: React.FC<ToolPanelProps> = ({ brush, onBrushChange, onCanvasRes
                     max={100}
                     value={Math.round((brush.ditherDensity ?? 0.5) * 100)}
                     onChange={(e) => onBrushChange({ ...brush, ditherDensity: parseInt(e.target.value) / 100 })}
-                    className="flex-1 blender-slider"
+                    className="flex-1 prs-slider"
                   />
                   <span className="text-[10px] text-accent w-6 text-center">
                     {Math.round((brush.ditherDensity ?? 0.5) * 100)}%
@@ -181,7 +181,7 @@ const ToolPanel: React.FC<ToolPanelProps> = ({ brush, onBrushChange, onCanvasRes
                     max={45}
                     value={brush.ditherAngle ?? 0}
                     onChange={(e) => onBrushChange({ ...brush, ditherAngle: parseInt(e.target.value) })}
-                    className="flex-1 blender-slider"
+                    className="flex-1 prs-slider"
                   />
                   <span className="text-[10px] text-accent w-6 text-center">{brush.ditherAngle ?? 0}°</span>
                 </div>
@@ -248,7 +248,7 @@ const ToolSection: React.FC<{ title: string; open: boolean; onToggle: () => void
   children
 }) => (
   <div className="mb-1">
-    <button onClick={onToggle} className="blender-section-title w-full px-2 py-1 flex items-center gap-1">
+    <button onClick={onToggle} className="prs-section-title w-full px-2 py-1 flex items-center gap-1">
       <span className={`transform transition-transform ${open ? "rotate-90" : ""}`}>▶</span>
       <span>{title}</span>
     </button>

@@ -217,7 +217,7 @@ const Timeline: React.FC<TimelineProps> = ({
           <span>Ticks:{totalTicks}</span>
         </div>
         <div className="flex-1" />
-        <button onClick={onToggle} className="blender-icon-btn p-0.5" title="Expand timeline">
+        <button onClick={onToggle} className="prs-icon-btn p-0.5" title="Expand timeline">
           <svg width={10} height={10} viewBox="0 0 16 16" fill="none">
             <path
               d="M4 6L8 10L12 6"
@@ -253,7 +253,7 @@ const Timeline: React.FC<TimelineProps> = ({
           <span className="text-[10px] text-text-dim">{totalTicks} ticks</span>
         </div>
         <div className="flex items-center gap-1">
-          <button onClick={goToStart} className="blender-icon-btn p-0.5" title="Go to Start (Home)">
+          <button onClick={goToStart} className="prs-icon-btn p-0.5" title="Go to Start (Home)">
             <svg width={12} height={12} viewBox="0 0 16 16" fill="none">
               <path
                 d="M12 4L4 8L12 12"
@@ -265,7 +265,7 @@ const Timeline: React.FC<TimelineProps> = ({
               <path d="M3 4L3 12" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
             </svg>
           </button>
-          <button onClick={() => stepFrame(-1)} className="blender-icon-btn p-0.5" title="Previous Frame">
+          <button onClick={() => stepFrame(-1)} className="prs-icon-btn p-0.5" title="Previous Frame">
             <svg width={12} height={12} viewBox="0 0 16 16" fill="none">
               <path
                 d="M10 4L6 8L10 12"
@@ -278,7 +278,7 @@ const Timeline: React.FC<TimelineProps> = ({
           </button>
           <button
             onClick={togglePlayback}
-            className={`blender-icon-btn p-0.5 ${timeline.playing ? "blender-icon-btn-active" : ""}`}
+            className={`prs-icon-btn p-0.5 ${timeline.playing ? "prs-icon-btn-active" : ""}`}
             title={timeline.playing ? "Pause (Space)" : "Play (Space)"}
           >
             {timeline.playing ? (
@@ -292,7 +292,7 @@ const Timeline: React.FC<TimelineProps> = ({
               </svg>
             )}
           </button>
-          <button onClick={() => stepFrame(1)} className="blender-icon-btn p-0.5" title="Next Frame">
+          <button onClick={() => stepFrame(1)} className="prs-icon-btn p-0.5" title="Next Frame">
             <svg width={12} height={12} viewBox="0 0 16 16" fill="none">
               <path
                 d="M6 4L10 8L6 12"
@@ -303,7 +303,7 @@ const Timeline: React.FC<TimelineProps> = ({
               />
             </svg>
           </button>
-          <button onClick={goToEnd} className="blender-icon-btn p-0.5" title="Go to End (End)">
+          <button onClick={goToEnd} className="prs-icon-btn p-0.5" title="Go to End (End)">
             <svg width={12} height={12} viewBox="0 0 16 16" fill="none">
               <path
                 d="M4 4L12 8L4 12"
@@ -318,7 +318,7 @@ const Timeline: React.FC<TimelineProps> = ({
           <div className="h-3 w-px bg-border-light mx-1" />
           <button
             onClick={toggleLoop}
-            className={`blender-icon-btn p-0.5 text-[10px] ${timeline.loop ? "blender-icon-btn-active" : ""}`}
+            className={`prs-icon-btn p-0.5 text-[10px] ${timeline.loop ? "prs-icon-btn-active" : ""}`}
             title="Loop (L)"
           >
             <svg width={12} height={12} viewBox="0 0 16 16" fill="none">
@@ -361,12 +361,12 @@ const Timeline: React.FC<TimelineProps> = ({
             />
           </div>
           <div className="h-3 w-px bg-border-light mx-1" />
-          <button onClick={onKeyframeAdd} className="blender-icon-btn p-0.5" title="Add Keyframe (K)">
+          <button onClick={onKeyframeAdd} className="prs-icon-btn p-0.5" title="Add Keyframe (K)">
             <svg width={12} height={12} viewBox="0 0 16 16" fill="none">
               <path d="M8 3L9.5 6.5L13 8L9.5 9.5L8 13L6.5 9.5L3 8L6.5 6.5Z" fill="currentColor" />
             </svg>
           </button>
-          <button onClick={onToggle} className="blender-icon-btn p-0.5" title="Collapse timeline">
+          <button onClick={onToggle} className="prs-icon-btn p-0.5" title="Collapse timeline">
             <svg width={10} height={10} viewBox="0 0 16 16" fill="none">
               <path
                 d="M12 10L8 6L4 10"

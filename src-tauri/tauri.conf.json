@@ -1,8 +1,8 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "PixVox",
-  "version": "1.1.0",
-  "identifier": "com.pixvox",
+  "version": "1.2.0",
+  "identifier": "com.petrockstudios.pixvox",
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:1235",

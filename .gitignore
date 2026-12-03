@@ -48,3 +48,17 @@ temp/
 
 # OS files
 Thumbs.db
+
+# Signing material is kept OUT of the repo (~/.prs-keys/). Never commit a key.
+*.keystore
+*.jks
+*.p12
+
+# Generated / agent debris
+repomix-output.xml
+*.tsbuildinfo
+logcat-*.txt
+build-log.txt
+inputs/
+store-assets/
+~/

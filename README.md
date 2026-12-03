@@ -1,190 +1,129 @@
 # PixVox
 
-🎨 **Transform 2D pixel art into 3D voxel models** - A cross-platform pixel art editor with real-time 3D preview and GLTF/OBJ export.
+**Turn pixel art and 3D models into voxels — then export them to your engine.**
 
-![PixVox Banner](https://img.shields.io/badge/PixVox-1.1.0-cyan?style=for-the-badge)
-![License](https://img.shields.io/github/license/PetRockStudiosLLC/pixvox?style=for-the-badge)
-![Stars](https://img.shields.io/github/stars/PetRockStudiosLLC/pixvox?style=for-the-badge)
+A browser-based voxel editor from [PetRockStudios](https://petrockstudios.com). Six synced
+views, a live 3D preview, and export to GLTF, OBJ or an N64 C header. No install.
 
-## ✨ Features
+![PixVox](https://img.shields.io/badge/PixVox-1.2.0-ff7a18?style=for-the-badge)
+[![CI](https://github.com/PetRockStudiosLLC/pixvox/actions/workflows/ci.yml/badge.svg)](https://github.com/PetRockStudiosLLC/pixvox/actions/workflows/ci.yml)
+![License](https://img.shields.io/badge/license-BSL%201.1%20%E2%86%92%20MIT%202030-1d0b33?style=for-the-badge)
 
-- **Multi-View Canvas**: Six synchronized views (Main, Front, Left, Right, Top, Bottom) with keyboard shortcuts (1-6)
-- **Real-time 3D Preview**: Watch your voxel model update as you paint - persistent 3D panel (320px desktop, full-width mobile)
-- **Modular Brush System**: Point, Line, Bucket Fill, and Eraser tools
-- **Smart Palette Management**: Save/load palettes, generate random color schemes (complementary, analogous, triadic)
-- **Layer System**: Add, duplicate, reorder, and navigate layers
-- **Import Images**: Convert existing pixel art images directly into voxels
-- **Export Options**: GLTF with vertex colors or OBJ format for Blender/Maya/Unity
-- **Mobile-First Design**: Native bottom tab bar (Draw, Palette, Layers, 3D, Menu), swipe gestures, floating brush controls
-- **Undo/Redo**: Full history support with Ctrl+Z / Ctrl+Y
-- **Native Apps**: Desktop (Windows) and Mobile (Android) apps via Tauri v2
-- **Local Storage**: Auto-save projects to browser storage
+---
 
-## 🚀 Quick Start
+## What it does
 
-### Web Version
+- **Paint in six views** — Main, Front, Left, Right, Top, Bottom, all on the same voxel grid
+- **Watch it in 3D** — persistent preview camera, Fast Draft while you paint and Final Bake
+  when you export
+- **Start from a model** — drop in a GLB, GLTF or OBJ and voxelize it at a chosen resolution.
+  Material colours survive the trip
+- **Ten brushes** — Point, Line, Fill, Eraser, Circle, Filled Circle, Spray, Pattern, Blur, Dither
+- **Layers and frames** — a dope sheet timeline for animated voxel models
+- **Export** — GLTF/GLB with vertex colours, OBJ + MTL, animated frame sequences, sprite sheets,
+  GIF, and PNG
+- **Works on a phone** — native bottom tab bar and touch painting, not a shrunken desktop UI
+
+## Where it runs
+
+| Surface | Status |
+|---|---|
+| Browser (desktop + mobile) | the primary target |
+| Windows desktop | Tauri v2 shell, MSI + NSIS |
+| Android | Tauri v2, sideloaded APK |
+
+## Quick start
+
 ```bash
-# Clone the repository
 git clone https://github.com/PetRockStudiosLLC/pixvox.git
 cd pixvox
-
-# Install dependencies
 npm install
-
-# Start development server
-npm run dev
-
-# Build for production
-npm run build
+npm run dev          # http://localhost:5173
 ```
 
-### Desktop App (Windows)
+Other scripts:
+
 ```bash
-# Install Rust and Tauri dependencies first
-# Then run Tauri dev
-npm run tauri:dev
-
-# Build Windows installer (MSI + NSIS)
-npm run tauri:build
+npm run build        # typecheck + production bundle
+npm test             # vitest
+npm run lint         # eslint
+npm run tauri:dev    # native desktop shell
 ```
 
-### Android
-```bash
-npx tauri android init
-npx tauri android build
-# Output: PixVox-v1.1.0-signed.apk
-```
-
-## 🎮 Controls
-
-### Keyboard Shortcuts
-- **1-6**: Switch between views (Main, Front, Left, Right, Top, Bottom)
-- **Q/E**: Navigate layers down/up
-- **Tab**: Toggle 2D/3D view
-- **Ctrl+Z**: Undo
-- **Ctrl+Y / Ctrl+Shift+Z**: Redo
-
-### Mouse Controls
-- **Left Click**: Paint pixels
-- **Middle Click + Drag**: Pan canvas
-- **Scroll Wheel**: Zoom in/out (centered on cursor)
-
-### Touch Controls (Mobile)
-- **Tap**: Paint pixel
-- **Drag**: Paint continuously
-- **Swipe Left/Right**: Switch views
-- **Pinch**: Zoom (coming soon)
-
-## 🛠️ Tech Stack
-
-- **React 18** with TypeScript (strict mode)
-- **Three.js** for 3D rendering
-- **Vite** for build tooling
-- **Tailwind CSS** for styling
-- **Tauri v2** for native Windows/Android/iOS apps
-- **Canvas API** for 2D pixel editing
-- **Rust** backend for native apps
-
-## 📦 Export Formats
-
-### GLTF/GLB (Recommended)
-- Vertex colors preserved
-- Compatible with Blender, Unity, Godot, Three.js
-- Two modes: Fast Draft (instant preview) and Final Bake (optimized)
-
-### OBJ + MTL
-- Traditional format with material files
-- Easy import into any 3D software
-
-## 🖥️ Desktop App
-
-### Windows (Working ✓)
-- MSI installer: `src-tauri/target/release/bundle/msi/PixVox_1.1.0_x64_en-US.msi`
-- NSIS installer: `src-tauri/target/release/bundle/nsis/`
-- Auto-updater support via Vercel Blob
-
-### Android (✓ Build Working)
-```bash
-# Requires: Android SDK (API 36), NDK 30.0.14904198
-npx tauri android init
-npx tauri android build
-
-# Sign APK:
-# keytool -genkeypair -v -keystore android-key.keystore -alias pixvox ...
-# apksigner sign --ks android-key.keystore PixVox-v1.1.0-signed.apk
-```
-
-### iOS (Planned)
-- Requires macOS for building
-- Tauri v2 iOS support ready
-
-## 🌐 Self-Hosting
-
-PixVox can run on your local network via Tailscale:
+To reach it from another device on your network (a phone, a tablet):
 
 ```bash
 npm run dev -- --host 0.0.0.0
 ```
 
-Access from any device on your Tailscale network at `http://your-device:5173`
+## Controls
 
-## 📝 Project Structure
+| Input | Action |
+|---|---|
+| `1`–`6` | Switch view (Main, Front, Left, Right, Top, Bottom) |
+| `Q` / `E` | Step down / up a layer |
+| `Tab` | Toggle the 2D/3D focus |
+| `Ctrl+Z` / `Ctrl+Y` | Undo / redo |
+| Left click / drag | Paint |
+| Middle drag | Pan |
+| Wheel | Zoom, centred on the cursor |
+| Pinch / swipe (touch) | Zoom / change view |
+
+## Export formats
+
+**GLTF / GLB** is the recommended path — vertex colours are preserved and it opens in
+Blender, Unity, Godot and Three.js. Two modes:
+
+- **Fast Draft** — instant preview, no merge pass
+- **Final Bake** — greedy-meshed and deduplicated, for shipping
+
+**OBJ + MTL** for tools that only read the classic pair.
+
+**N64 header** emits a C array sized for libdragon's `rdpq_triangle()`, with an automatic
+triangle budget so the model holds 60 fps on the hardware.
+
+## Architecture
 
 ```
-pixvox/
-├── src/
-│   ├── components/       # React components
-│   │   ├── Canvas2D.tsx          # Main 2D canvas with responsive sizing
-│   │   ├── MultiCanvasView.tsx   # Multi-view layout with per-view pixelSize
-│   │   ├── VoxelScene.tsx        # 3D preview with Three.js
-│   │   ├── Toolbar.tsx           # Brush/tools UI (compact mode for mobile)
-│   │   ├── PaletteManager.tsx    # Color palette UI
-│   │   └── ...
-│   ├── utils/            # Core logic
-│   │   ├── brushSystem.ts        # Modular brush handlers
-│   │   ├── canvasBuffer.ts       # Pixel data management
-│   │   ├── objExporter.ts        # GLTF/OBJ export
-│   │   └── ...
-│   ├── types/            # TypeScript definitions
-│   └── App.tsx           # Main app with mobile tab bar
-├── src-tauri/          # Tauri native app
-│   ├── src/              # Rust backend code
-│   ├── gen/              # Generated Android/iOS projects
-│   └── tauri.conf.json   # Tauri v2 config
-├── public/               # Static assets
-└── dist/                 # Production build output
+src/
+  components/     React UI — Canvas views, VoxelScene, Timeline, panels
+  hooks/          10 focused hooks (project state, undo, timeline, playback, …)
+  utils/
+    brushes/      the ten brush implementations, one file each
+    export/       gltf, obj, image, animation
+    import/       modelLoader, voxelize
+    greedyMesher  surface extraction
+  types/          voxel + canvas types
+src-tauri/        native shells (Windows, Android)
 ```
 
-## 🤝 Contributing
+## Android builds
 
-Contributions welcome! Please feel free to submit a Pull Request.
+```bash
+npx tauri android init
+npx tauri android build
+```
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+Signing keys are **never** stored in this repository. The signer reads
+`KEYSTORE_PATH` (default `~/.prs-keys/pixvox.keystore`) and requires
+`KEYSTORE_PASSWORD` in the environment; it fails loudly if either is missing. See
+`scripts/sign-android.js`. To create a key:
 
-## 📄 License
+```bash
+keytool -genkeypair -v -keystore ~/.prs-keys/pixvox.keystore -alias pixvox \
+  -keyalg RSA -keysize 2048 -validity 10000
+```
 
-This project is licensed under the **PixVox Hybrid License**:
-- **BSL 1.1** (Business Source License) for the initial period
-- **MIT License** conversion on **January 1, 2030**
+## Contributing
 
-See the [LICENSE](LICENSE) file for full details.
+Issues and pull requests are welcome. Every PR must pass `npm run build` and `npm test`;
+CI enforces both, plus a gate that refuses any tracked keystore.
 
-## 🌟 Acknowledgments
+## License
 
-- Built with modern web technologies for accessibility and ease of use
-- Tauri framework for lightweight native apps
-
-## 🔗 Links
-
-- **Live Demo**: [Coming Soon]
-- **Issue Tracker**: [GitHub Issues](https://github.com/PetRockStudiosLLC/pixvox/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/PetRockStudiosLLC/pixvox/discussions)
-- **Releases**: [GitHub Releases](https://github.com/PetRockStudiosLLC/pixvox/releases)
+PixVox Hybrid License — **BSL 1.1** for the initial period, converting to **MIT** on
+**1 January 2030**. See [LICENSE](LICENSE).
 
 ---
 
-Made with ❤️ for pixel artists and game developers
+Built in Rhode Island by [PetRockStudios](https://petrockstudios.com).

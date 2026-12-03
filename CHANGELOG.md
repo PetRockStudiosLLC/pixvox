@@ -36,6 +36,60 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [1.2.0] — 2026-12-03
+
+### Changed — brand
+- **Adopted the PetRockStudios visual identity.** The UI was styled from Blender's palette
+  (`#1d1d1d` greys, `#4a9eff` blue, 3px corners, system font). It now uses the studio tokens
+  taken from the live site: ink purple `#1d0b33` surfaces, cream `#fff3d6` text, brand orange
+  `#ff7a18` accent, brand slime `#7de22b` for success.
+- **Bungee + Baloo 2** are now loaded — the same Google Fonts request petrockstudios.com uses.
+  Bungee for the wordmark, Baloo 2 for all UI.
+- **Added a wordmark and voxel-cube mark** (`src/components/Brand.tsx`, `public/wordmark.svg`)
+  in place of the plain text "PIXVOX". The favicon and `theme-color` now match the brand.
+- **Corners and type scale corrected**: 3/4px → 6/10/16px radius, base text 12px → 13px, and
+  every 11px label raised to 12px.
+- CSS custom properties renamed `--blender-*` → `--prs-*` (53 variable and 41 class sites).
+- **App identifier** `com.pixvox` → `com.petrockstudios.pixvox` across Tauri, Android Gradle,
+  the adb scripts and `.env.example`.
+
+### Fixed
+- **Canvas never resized.** `MultiCanvasView` created a `ResizeObserver` on a `containerRef`
+  that was never attached to any element, so the observer effect returned on its first line
+  and the canvas stayed at its initial 300×300 guess for the whole session — on desktop and
+  mobile. It now observes the actual canvas wrapper, measures once synchronously, and fits the
+  view to the panel (a 32×32 grid goes from 300px to 510px at 1440×900). The 20px per-pixel
+  ceiling is raised to 48px so small grids fill the view instead of floating in it.
+
+### Security
+- **Removed the committed Android signing key.** `android-key.keystore` was tracked in a public
+  repository while `scripts/sign-android.js` defaulted its password to a literal string, so
+  anyone could sign an APK that Android would accept as PixVox. The key has been rotated and
+  the new one lives outside the repo at `~/.prs-keys/pixvox.keystore`.
+- **The signer no longer defaults a password.** It exits with an explanation unless
+  `KEYSTORE_PASSWORD` is set, and refuses to run if the keystore is missing.
+- **`.gitignore` now covers** `*.keystore`, `*.jks`, `*.p12` and the generated debris that had
+  been committed.
+- **CI gate** fails the build if any signing material or generated file is ever tracked again.
+
+### Removed
+- Untracked 2.5 MB of generated junk: `repomix-output.xml` (2.3 MB),
+  `logcat-crash.txt`, `build-log.txt`, `tsconfig.tsbuildinfo`, and a stray `~` directory that
+  had captured `~/.config/opencode/` — the studio's own agent config — into the repository.
+
+### Added
+- **GitHub Actions CI** (`.github/workflows/ci.yml`): typecheck, test and build on every push
+  and PR, plus two guards that refuse tracked signing material and tracked generated files.
+- `docs/AUDIT-2026-12-03.md` — the audit this release answers.
+
+### Known gaps
+- `src/components/Canvas2D.tsx` is unreferenced dead code (~700 lines); `MultiCanvasView`
+  replaced it. Safe to delete in a follow-up.
+- The production bundle is still one 976 KB chunk. Named Three.js imports and a manual chunk
+  split are the next step.
+
+---
+
 ## [1.0.2] — 2026-05-12
 
 ### Fixed

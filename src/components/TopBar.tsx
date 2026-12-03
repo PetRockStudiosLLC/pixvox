@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
+import { PixVoxWordmark } from "./Brand";
 import {
   IconSave,
   IconLoad,
@@ -87,7 +88,7 @@ const TopBar: React.FC<TopBarProps> = ({
       className="h-8 bg-panel-header border-b border-border flex items-center px-2 gap-1 flex-shrink-0 select-none"
       style={{ paddingTop: "var(--status-bar-height, env(safe-area-inset-top))" }}
     >
-      <span className="text-accent font-bold text-xs tracking-wider mr-3">PIXVOX</span>
+      <PixVoxWordmark size="sm" className="mr-3" />
 
       <div className="relative">
         <button
@@ -96,7 +97,7 @@ const TopBar: React.FC<TopBarProps> = ({
             setExportMenuOpen(false);
             setAbcMenuOpen(false);
           }}
-          className="blender-icon-btn text-xs gap-1 flex items-center px-2"
+          className="prs-icon-btn text-xs gap-1 flex items-center px-2"
         >
           File <IconChevronDown size={10} />
         </button>
@@ -222,7 +223,7 @@ const TopBar: React.FC<TopBarProps> = ({
             setFileMenuOpen(false);
             setAbcMenuOpen(false);
           }}
-          className="blender-icon-btn text-xs gap-1 flex items-center px-2"
+          className="prs-icon-btn text-xs gap-1 flex items-center px-2"
         >
           Export <IconChevronDown size={10} />
         </button>
@@ -326,10 +327,10 @@ const TopBar: React.FC<TopBarProps> = ({
 
       <div className="h-4 w-px bg-border-light mx-1" />
 
-      <button onClick={onUndo} disabled={!canUndo} className="blender-icon-btn" title="Undo (Ctrl+Z)">
+      <button onClick={onUndo} disabled={!canUndo} className="prs-icon-btn" title="Undo (Ctrl+Z)">
         <IconUndo size={14} />
       </button>
-      <button onClick={onRedo} disabled={!canRedo} className="blender-icon-btn" title="Redo (Ctrl+Y)">
+      <button onClick={onRedo} disabled={!canRedo} className="prs-icon-btn" title="Redo (Ctrl+Y)">
         <IconRedo size={14} />
       </button>
 
@@ -337,14 +338,14 @@ const TopBar: React.FC<TopBarProps> = ({
 
       <button
         onClick={onToggleRenderMode}
-        className={`blender-icon-btn ${renderMode === "2d" ? "blender-icon-btn-active" : ""}`}
+        className={`prs-icon-btn ${renderMode === "2d" ? "prs-icon-btn-active" : ""}`}
         title="2D Canvas (Tab)"
       >
         <IconGrid size={14} />
       </button>
       <button
         onClick={onToggleRenderMode}
-        className={`blender-icon-btn ${renderMode === "3d" ? "blender-icon-btn-active" : ""}`}
+        className={`prs-icon-btn ${renderMode === "3d" ? "prs-icon-btn-active" : ""}`}
         title="3D View (Tab)"
       >
         <IconCube size={14} />

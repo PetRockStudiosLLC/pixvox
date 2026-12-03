@@ -125,7 +125,6 @@ const CanvasView: React.FC<{
   onRenameLayer
 }) => {
 const canvasRef = useRef<HTMLCanvasElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
   const canvasWrapperRef = useRef<HTMLDivElement>(null);
   const isDrawing = useRef(false);
   const lastPixel = useRef<{ x: number; y: number } | null>(null);
@@ -137,9 +136,15 @@ const canvasRef = useRef<HTMLCanvasElement>(null);
   const mousePos = useRef<{ x: number; y: number } | null>(null);
   const [mouseScreenPos, setMouseScreenPos] = useState<{ x: number; y: number } | null>(null);
 
-  // Track actual container size
+  // Track the canvas viewport size.
+  //
+  // This used to observe `containerRef`, which was never attached to any element, so
+  // `containerRef.current` was always null and the effect bailed out on its first line.
+  // The canvas therefore never resized: it stayed at the initial {300, 300} guess for the
+  // whole session. Measure `canvasWrapperRef`, which is actually bound to the element that
+  // holds the canvas.
   useEffect(() => {
-    const container = containerRef.current;
+    const container = canvasWrapperRef.current;
     if (!container) return;
 
     const observer = new ResizeObserver((entries) => {
@@ -152,6 +157,15 @@ const canvasRef = useRef<HTMLCanvasElement>(null);
     });
 
     observer.observe(container);
+    // Measure once synchronously so the first paint is already fitted.
+    const rect = container.getBoundingClientRect();
+    const style = getComputedStyle(container);
+    const padX = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+    const padY = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+    if (rect.width > padX && rect.height > padY) {
+      setContainerSize({ width: rect.width - padX, height: rect.height - padY });
+    }
+
     return () => observer.disconnect();
   }, []);
 
@@ -160,8 +174,11 @@ const canvasRef = useRef<HTMLCanvasElement>(null);
   const viewWidth = rangeXEnd - rangeXStart;
   const viewHeight = rangeYEnd - rangeYStart;
 
-  // Calculate pixelSize based on ACTUAL view dimensions (not canvasState)
-  const pixelSize = Math.min(containerSize.width / viewWidth, containerSize.height / viewHeight, 20) * scale;
+  // Calculate pixelSize based on ACTUAL view dimensions (not canvasState).
+  // The 48px ceiling stops a 4x4 grid rendering as four enormous blocks; below it the view
+  // fills the panel instead of floating in the middle of it.
+  const pixelSize =
+    Math.min(containerSize.width / viewWidth, containerSize.height / viewHeight, 48) * scale;
 
   const drawCanvas = useCallback(() => {
     const canvas = canvasRef.current;

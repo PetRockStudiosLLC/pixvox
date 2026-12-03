@@ -85,7 +85,7 @@ const RightPanel: React.FC<RightPanelProps> = ({
           <IconLayers size={16} />
         </button>
         <div className="flex-1" />
-        <button onClick={onToggle} className="blender-icon-btn p-1" title="Expand panel">
+        <button onClick={onToggle} className="prs-icon-btn p-1" title="Expand panel">
           <IconExpand size={12} />
         </button>
       </div>
@@ -125,7 +125,7 @@ const RightPanel: React.FC<RightPanelProps> = ({
         >
           Palette
         </button>
-        <button onClick={onToggle} className="blender-icon-btn p-1 border-l border-border" title="Collapse panel">
+        <button onClick={onToggle} className="prs-icon-btn p-1 border-l border-border" title="Collapse panel">
           <IconCollapse size={12} />
         </button>
       </div>
@@ -226,21 +226,21 @@ const LayersTab: React.FC<{
       <div className="flex gap-1">
         <button
           onClick={onAddLayer}
-          className="blender-icon-btn flex-1 flex items-center justify-center gap-1 py-1.5 rounded-sm"
+          className="prs-icon-btn flex-1 flex items-center justify-center gap-1 py-1.5 rounded-sm"
           title="Add Layer"
         >
           <IconPlus size={12} /> <span className="text-[10px]">Add</span>
         </button>
         <button
           onClick={onDuplicateLayer}
-          className="blender-icon-btn flex-1 flex items-center justify-center gap-1 py-1.5 rounded-sm"
+          className="prs-icon-btn flex-1 flex items-center justify-center gap-1 py-1.5 rounded-sm"
           title="Duplicate Layer"
         >
           <IconCopy size={12} /> <span className="text-[10px]">Dup</span>
         </button>
         <button
           onClick={onImportImage}
-          className="blender-icon-btn flex-1 flex items-center justify-center gap-1 py-1.5 rounded-sm"
+          className="prs-icon-btn flex-1 flex items-center justify-center gap-1 py-1.5 rounded-sm"
           title="Import Image"
         >
           <IconImage size={12} /> <span className="text-[10px]">Import</span>
@@ -249,14 +249,14 @@ const LayersTab: React.FC<{
       <div className="flex gap-1 text-[10px]">
         <button
           onClick={() => onFillLayers(canvasState.width)}
-          className="blender-icon-btn flex-1 py-1 rounded-sm text-[10px] bg-panel-hover text-text-dim hover:text-text hover:bg-accent-dim transition-colors"
+          className="prs-icon-btn flex-1 py-1 rounded-sm text-[10px] bg-panel-hover text-text-dim hover:text-text hover:bg-accent-dim transition-colors"
           title={`Fill ${canvasState.width} layers (one per column)`}
         >
           =W
         </button>
         <button
           onClick={() => onFillLayers(32)}
-          className="blender-icon-btn flex-1 py-1 rounded-sm text-[10px] bg-panel-hover text-text-dim hover:text-text hover:bg-accent-dim transition-colors"
+          className="prs-icon-btn flex-1 py-1 rounded-sm text-[10px] bg-panel-hover text-text-dim hover:text-text hover:bg-accent-dim transition-colors"
           title="Fill 32 layers"
         >
           =32
@@ -288,7 +288,7 @@ const LayersTab: React.FC<{
                   e.stopPropagation();
                   handleToggleVisibility(i, canvasState, setCanvasState);
                 }}
-                className="blender-icon-btn p-0.5"
+                className="prs-icon-btn p-0.5"
                 title={layer?.visible !== false ? "Hide" : "Show"}
               >
                 {layer?.visible !== false ? <IconEye size={12} /> : <IconEyeOff size={12} />}
@@ -298,7 +298,7 @@ const LayersTab: React.FC<{
                   e.stopPropagation();
                   handleToggleLock(i, canvasState, setCanvasState);
                 }}
-                className="blender-icon-btn p-0.5"
+                className="prs-icon-btn p-0.5"
                 title={layer?.locked ? "Unlock" : "Lock"}
               >
                 {layer?.locked ? <IconLock size={12} /> : <IconUnlock size={12} />}
@@ -313,7 +313,7 @@ const LayersTab: React.FC<{
       <button
         onClick={onMoveLayerUp}
         disabled={canvasState.activeLayer === 0}
-        className="blender-icon-btn flex-1 flex items-center justify-center"
+        className="prs-icon-btn flex-1 flex items-center justify-center"
         title="Move Up"
       >
         <IconArrowUp size={12} />
@@ -321,7 +321,7 @@ const LayersTab: React.FC<{
       <button
         onClick={onMoveLayerDown}
         disabled={canvasState.activeLayer === canvasState.layers - 1}
-        className="blender-icon-btn flex-1 flex items-center justify-center"
+        className="prs-icon-btn flex-1 flex items-center justify-center"
         title="Move Down"
       >
         <IconArrowDown size={12} />

@@ -444,7 +444,7 @@ const MobileCanvas: React.FC<MobileCanvasProps> = ({
             max={canvasState.layers - 1}
             value={activeLayer}
             onChange={(e) => onLayerChange?.(parseInt(e.target.value))}
-            className="flex-1 blender-slider"
+            className="flex-1 prs-slider"
           />
           <span className="text-[10px] text-text-dim">{canvasState.layers - 1}</span>
         </div>

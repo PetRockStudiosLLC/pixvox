@@ -1,6 +1,7 @@
 import { useCallback, useState, useRef, useEffect } from "react";
 import * as THREE from "three";
 import { IconClose } from "./components/Icons";
+import { PixVoxWordmark } from "./components/Brand";
 import { BrushState } from "./types/voxel";
 import type { ToastType } from "./components/Toast";
 import { useProjectState } from "./hooks/useProjectState";
@@ -256,7 +257,7 @@ onImportModel={handleImportModel}
       {/* Mobile Layout */}
       <div className="md:hidden flex flex-col h-full overflow-hidden">
         <header className="flex-none h-10 bg-panel-header border-b border-border px-3 flex items-center justify-between safe-inset-top">
-          <h1 className="text-sm font-bold text-accent tracking-wider">PIXVOX</h1>
+          <PixVoxWordmark size="sm" />
           <div className="flex items-center gap-3">
             <button
               onClick={() => mobileUI.setShowTimeline((prev) => !prev)}
@@ -349,7 +350,7 @@ if (color === "#00000000" || (color.length === 9 && color.slice(7) === "00")) {
                         max={32}
                         value={brush.size}
                         onChange={(e) => setBrush({ ...brush, size: parseInt(e.target.value) })}
-                        className="w-full blender-slider"
+                        className="w-full prs-slider"
                       />
                       <div className="flex gap-1 mt-2 flex-wrap">
                         {[1, 2, 4, 8, 16, 32].map((s) => (
@@ -540,7 +541,7 @@ onImportModel={handleImportModel}
               <h3 className="text-sm font-bold text-text-bright">Palette Manager</h3>
               <button
                 onClick={() => setPaletteManagerOpen(false)}
-                className="blender-icon-btn p-1"
+                className="prs-icon-btn p-1"
                 title="Close"
               >
                 <IconClose size={16} />

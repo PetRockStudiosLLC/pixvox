@@ -1,6 +1,7 @@
 import { execSync, spawnSync } from 'child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync } from 'fs';
 import { join } from 'path';
+import { homedir } from 'os';
 
 const root = process.cwd();
 const androidDir = join(root, 'src-tauri', 'gen', 'android');
@@ -23,13 +24,34 @@ function loadEnvFile(filePath) {
 
 loadEnvFile(join(root, '.env'));
 
-// Configuration with defaults matching build-android.bat
+// Configuration with defaults matching build-android.bat.
+//
+// SECRETS ARE NEVER DEFAULTED. There is deliberately no fallback password here: an
+// earlier version shipped a literal fallback password alongside a keystore that was
+// committed to a public repo, which let anyone sign an APK Android would accept as
+// PixVox. If the signer runs without the password set it must fail loudly, never
+// quietly sign with a key everyone can read.
 const ANDROID_HOME = process.env.ANDROID_HOME || join(root, 'android-home');
-const KEYSTORE_PATH = process.env.KEYSTORE_PATH || join(root, 'android-key.keystore');
+const KEYSTORE_PATH =
+  process.env.KEYSTORE_PATH || join(homedir(), '.prs-keys', 'pixvox.keystore');
 const KEYSTORE_ALIAS = process.env.KEYSTORE_ALIAS || 'pixvox';
-const KEYSTORE_PASSWORD = process.env.KEYSTORE_PASSWORD || 'pixvox123';
-const KEY_PASSWORD = process.env.KEY_PASSWORD || 'pixvox123';
+const KEYSTORE_PASSWORD = process.env.KEYSTORE_PASSWORD;
+const KEY_PASSWORD = process.env.KEY_PASSWORD || process.env.KEYSTORE_PASSWORD;
 const BUILD_OUTPUT_DIR = process.env.BUILD_OUTPUT_DIR || outputDir;
+
+if (!KEYSTORE_PASSWORD) {
+  console.error('Error: KEYSTORE_PASSWORD is not set.');
+  console.error('  The signing key lives outside the repo: ~/.prs-keys/pixvox.keystore');
+  console.error('  Set signing-key credentials in your environment or .env (gitignored):');
+  console.error('    KEYSTORE_PASSWORD=<from ~/.prs-keys/pixvox.keystore.pass>');
+  process.exit(1);
+}
+
+if (!existsSync(KEYSTORE_PATH)) {
+  console.error('Error: keystore not found at', KEYSTORE_PATH);
+  console.error('  Generate one with keytool, or set KEYSTORE_PATH.');
+  process.exit(1);
+}
 
 // Find apksigner using dir search
 function findFile(dir, name) {

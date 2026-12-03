@@ -125,7 +125,7 @@ const ModelImportDialog: React.FC<ModelImportDialogProps> = ({ onImport, onClose
           <h3 className="text-sm font-bold text-text-bright">Import 3D Model</h3>
           <button
             onClick={onClose}
-            className="blender-icon-btn p-1"
+            className="prs-icon-btn p-1"
             title="Close"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -193,7 +193,7 @@ const ModelImportDialog: React.FC<ModelImportDialogProps> = ({ onImport, onClose
               step={8}
               value={options.resolution}
               onChange={(e) => setOptions((prev) => ({ ...prev, resolution: parseInt(e.target.value) }))}
-              className="w-full blender-slider"
+              className="w-full prs-slider"
               disabled={isImporting}
             />
             <div className="flex justify-between text-[9px] text-text-dim mt-1">
@@ -214,7 +214,7 @@ const ModelImportDialog: React.FC<ModelImportDialogProps> = ({ onImport, onClose
               step={0.1}
               value={options.scale}
               onChange={(e) => setOptions((prev) => ({ ...prev, scale: parseFloat(e.target.value) }))}
-              className="w-full blender-slider"
+              className="w-full prs-slider"
               disabled={isImporting}
             />
             <div className="flex justify-between text-[9px] text-text-dim mt-1">
@@ -346,7 +346,7 @@ const VoxelizeDialog: React.FC<VoxelizeDialogProps> = ({ onVoxelize, onClose, in
           <h3 className="text-sm font-bold text-text-bright">Voxelize Model</h3>
           <button
             onClick={onClose}
-            className="blender-icon-btn p-1"
+            className="prs-icon-btn p-1"
             title="Close"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -370,7 +370,7 @@ const VoxelizeDialog: React.FC<VoxelizeDialogProps> = ({ onVoxelize, onClose, in
               step={8}
               value={options.resolution}
               onChange={(e) => setOptions((prev) => ({ ...prev, resolution: parseInt(e.target.value) }))}
-              className="w-full blender-slider"
+              className="w-full prs-slider"
               disabled={isVoxelizing}
             />
             <div className="flex justify-between text-[9px] text-text-dim mt-1">
@@ -391,7 +391,7 @@ const VoxelizeDialog: React.FC<VoxelizeDialogProps> = ({ onVoxelize, onClose, in
               step={0.1}
               value={options.scale}
               onChange={(e) => setOptions((prev) => ({ ...prev, scale: parseFloat(e.target.value) }))}
-              className="w-full blender-slider"
+              className="w-full prs-slider"
               disabled={isVoxelizing}
             />
             <div className="flex justify-between text-[9px] text-text-dim mt-1">

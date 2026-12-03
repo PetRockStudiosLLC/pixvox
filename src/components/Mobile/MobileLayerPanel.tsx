@@ -102,7 +102,7 @@ const MobileLayerPanel: React.FC<MobileLayerPanelProps> = ({
           max={canvasState.layers - 1}
           value={canvasState.activeLayer}
           onChange={(e) => onLayerChange(parseInt(e.target.value))}
-          className="w-full blender-slider"
+          className="w-full prs-slider"
           aria-label="Layer slider"
         />
       </div>

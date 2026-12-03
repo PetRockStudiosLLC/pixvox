@@ -58,7 +58,7 @@ try {
   
   // Launch the app
   console.log('Starting app...');
-  runCmd(`"${adb}" ${adbPrefix} shell am start -n com.pixvox/.MainActivity`);
+  runCmd(`"${adb}" ${adbPrefix} shell am start -n com.petrockstudios.pixvox/.MainActivity`);
   
   // Wait for app to initialize
   console.log('Waiting 5 seconds for app to initialize...');
@@ -76,7 +76,7 @@ try {
   // Show filtered logs for the app
   console.log('=== Recent PixVox Logs ===');
   try {
-    const logs = execSync(`"${adb}" ${adbPrefix} logcat -d *:W com.pixvox:* *:E`, { encoding: 'utf8' });
+    const logs = execSync(`"${adb}" ${adbPrefix} logcat -d *:W com.petrockstudios.pixvox:* *:E`, { encoding: 'utf8' });
     if (logs.trim()) {
       console.log(logs);
     } else {

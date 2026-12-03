@@ -232,7 +232,7 @@ const MobileToolbar: React.FC<MobileToolbarProps> = ({
           max={32}
           value={brush.size}
           onChange={(e) => onBrushChange({ ...brush, size: parseInt(e.target.value) })}
-          className="flex-1 blender-slider"
+          className="flex-1 prs-slider"
         />
         <span className="text-sm font-bold text-accent w-6 text-center">{brush.size}</span>
       </div>

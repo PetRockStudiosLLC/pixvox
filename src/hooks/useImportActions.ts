@@ -9,6 +9,7 @@ import type { ProjectFile as ProjectFileType } from "../utils/projectIO";
 import { loadModel } from "../utils/import/modelLoader";
 import { voxelizeMesh } from "../utils/import/voxelize";
 import { createCanvasState } from "../utils/canvasBuffer";
+import { track } from "../utils/analytics";
 
 export function useImportActions(
   canvasState: CanvasState,
@@ -132,6 +133,17 @@ export function useImportActions(
         modelRef.current = result.mesh as THREE.Group;
         // model stored
 
+        /*
+         * The import path is the tool's differentiator, so it gets measured. The extension
+         * is the only thing recorded — never the filename, which is a person's own text and
+         * the first place personal data leaks into an analytics table.
+         */
+        track("pixvox_import", {
+          ext: (file.name.split(".").pop() || "").toLowerCase().slice(0, 8),
+          has_mtl: Boolean(options.mtlFile),
+          has_texture: Boolean(options.textureFiles && options.textureFiles.length),
+        });
+
         setLoadingState({ isLoading: false });
         onToast(`Model loaded: ${file.name} (${result.originalSize.x.toFixed(1)} x ${result.originalSize.y.toFixed(1)} x ${result.originalSize.z.toFixed(1)})`, "success");
       } catch (error) {
@@ -175,6 +187,12 @@ export function useImportActions(
           setLoadingState({ isLoading: false });
           return;
         }
+
+        track("pixvox_voxelize", {
+          resolution: Number(options.resolution) || 0,
+          color_mode: String(options.colorMode || "unknown"),
+          voxels: voxelResult.voxels.length,
+        });
 
         // Determine canvas dimensions from bounding box + padding for centering
         const { boundingBox, voxels } = voxelResult;

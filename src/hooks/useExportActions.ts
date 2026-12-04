@@ -14,6 +14,7 @@ import {
   downloadBlob,
   downloadImage
 } from "../utils/export";
+import { track } from "../utils/analytics";
 
 export function useExportActions(
   canvasState: CanvasState,
@@ -30,6 +31,7 @@ export function useExportActions(
         return;
       }
       await downloadFile(content, filename, mimeType);
+      track("pixvox_export", { format: "gltf", mode: voxelMode, voxels: canvasState.pixels.size });
       onToast(`Exported ${filename}`, "success");
     } catch (error) {
       console.error("Failed to export GLTF:", error);
@@ -143,6 +145,12 @@ export function useExportActions(
         return;
       }
       await downloadFile(result.content, result.filename, result.mimeType);
+      track("pixvox_export", {
+        format: "n64",
+        voxels: canvasState.pixels.size,
+        triangles: result.triangleCount,
+        over_budget: result.overBudget,
+      });
       if (result.overBudget) {
         onToast(
           `Exported ${result.filename} — ${result.triangleCount} triangles, over the ${result.maxTris} budget. It will drop frames on hardware.`,

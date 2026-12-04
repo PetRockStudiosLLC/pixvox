@@ -22,7 +22,9 @@ jobs:
         run: npm ci
 
       - name: Typecheck
-        run: npx tsc -b
+        # --noEmit rather than -b: build mode trusts tsconfig.tsbuildinfo, which is not in
+        # the repo and has previously reported success on a tree that did not typecheck.
+        run: npx tsc --noEmit
 
       - name: Test
         run: npm test

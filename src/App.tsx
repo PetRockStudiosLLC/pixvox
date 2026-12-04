@@ -201,6 +201,7 @@ function AppInner() {
           voxelMode={voxelMode}
           setVoxelMode={setVoxelMode}
           handleExportGLTF={exportActions.handleExportGLTF}
+          handleExportN64={exportActions.handleExportN64}
           handleExportAnimationJSON={exportActions.handleExportAnimationJSON}
           handleExportAlembicABC={exportActions.handleExportAlembicABC}
           handleExportFrameSequence={exportActions.handleExportFrameSequence}
@@ -517,6 +518,7 @@ if (color === "#00000000" || (color.length === 9 && color.slice(7) === "00")) {
         onExportSpriteSheet={exportActions.handleExportSpriteSheet}
         onExportGIF={exportActions.handleExportGIF}
         onExportGLTF={exportActions.handleExportGLTF}
+        onExportN64={exportActions.handleExportN64}
         onExportAnimationJSON={exportActions.handleExportAnimationJSON}
         onExportAlembicABC={exportActions.handleExportAlembicABC}
         onExportFrameSequence={exportActions.handleExportFrameSequence}

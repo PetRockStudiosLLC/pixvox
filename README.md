@@ -79,8 +79,12 @@ Blender, Unity, Godot and Three.js. Two modes:
 
 **OBJ + MTL** for tools that only read the classic pair.
 
-**N64 header** emits a C array sized for libdragon's `rdpq_triangle()`, with an automatic
-triangle budget so the model holds 60 fps on the hardware.
+**N64 header** emits a libdragon-ready C header: greedy-meshed, vertex-coloured
+(RGBA5551) triangles, `int16` positions **centred on the origin** so the model rotates
+about itself, plus a triangle count and a budget warning. No draw call is generated —
+libdragon's rdpq triangle API has changed shape across versions, so the header ships the
+data and you use the call your version expects. See
+[`docs/EXAMPLE-n64-export.h`](docs/EXAMPLE-n64-export.h) for real output.
 
 ## Architecture
 

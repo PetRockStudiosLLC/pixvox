@@ -25,13 +25,39 @@ export function greedyMesh(voxels: SpatialHash, width: number, height: number, l
     const dy = dirIdx === 2 ? 1 : dirIdx === 3 ? -1 : 0;
     const dz = dirIdx === 4 ? 1 : dirIdx === 5 ? -1 : 0;
 
-    // For each direction, determine the axes
-    // normal axis: the axis we're looking along (x, y, or z)
-    // t1, t2: the two tangent axes (for the 2D grid)
+    // For each direction, determine the axes and their extents.
+    //
+    // n  = the normal axis we are looking along
+    // t1 = the first tangent axis, t2 = the second
+    //
+    // BUG FIX: t1/t2 extents must follow the axis each one maps to in the switch below.
+    // They previously read `(dx !== 0 ? height : width)` for t1 and
+    // `(dz !== 0 ? layers : dx !== 0 ? layers : height)` for t2, which put the wrong axis
+    // on the wrong bound: for x-normals t2 is Y but was capped at `layers`, and for
+    // z-normals t2 is Y but was capped at `layers` too. The result was that any voxel with
+    // y >= layers silently lost its x-facing and z-facing faces, so the 3D preview and the
+    // GLTF export dropped walls on most of the canvas. The bug was invisible in tests
+    // because nothing tested the mesher.
+    let nMax: number;
+    let t1Max: number;
+    let t2Max: number;
+    if (dx !== 0) {
+      nMax = width;
+      t1Max = layers; // t1 -> z
+      t2Max = height; // t2 -> y
+    } else if (dy !== 0) {
+      nMax = height;
+      t1Max = width; // t1 -> x
+      t2Max = layers; // t2 -> z
+    } else {
+      nMax = layers;
+      t1Max = width; // t1 -> x
+      t2Max = height; // t2 -> y
+    }
 
-    for (let n = 0; n < (dx !== 0 ? width : dy !== 0 ? height : layers); n++) {
-      for (let t1 = 0; t1 < (dx !== 0 ? height : width); t1++) {
-        for (let t2 = 0; t2 < (dz !== 0 ? layers : dx !== 0 ? layers : height); t2++) {
+    for (let n = 0; n < nMax; n++) {
+      for (let t1 = 0; t1 < t1Max; t1++) {
+        for (let t2 = 0; t2 < t2Max; t2++) {
           // Map (n, t1, t2) to (x, y, z) based on direction
           let x: number, y: number, z: number;
           if (dx !== 0) {
@@ -65,7 +91,7 @@ export function greedyMesh(voxels: SpatialHash, width: number, height: number, l
           let wSize = 1;
           while (true) {
             const wt1 = t1 + wSize;
-            if (wt1 >= (dx !== 0 ? height : width)) break;
+            if (wt1 >= t1Max) break;
             let wx: number, wy: number, wz: number;
             if (dx !== 0) {
               wx = n;
@@ -91,7 +117,7 @@ export function greedyMesh(voxels: SpatialHash, width: number, height: number, l
           let hSize = 1;
           outer: while (true) {
             const ht2 = t2 + hSize;
-            if (ht2 >= (dz !== 0 ? layers : dx !== 0 ? layers : height)) break;
+            if (ht2 >= t2Max) break;
             for (let wi = 0; wi < wSize; wi++) {
               let hx: number, hy: number, hz: number;
               if (dx !== 0) {

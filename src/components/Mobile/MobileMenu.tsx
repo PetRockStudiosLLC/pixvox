@@ -14,6 +14,7 @@ interface MobileMenuProps {
   onExportSpriteSheet: () => void;
   onExportGIF: () => void;
   onExportGLTF: () => void;
+  onExportN64: () => void;
   onExportAnimationJSON: () => void;
   onExportAlembicABC: (compress: "delta" | "snapshot") => void;
   onExportFrameSequence: () => void;
@@ -44,6 +45,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
   onExportSpriteSheet,
   onExportGIF,
   onExportGLTF,
+  onExportN64,
   onExportAnimationJSON,
   onExportAlembicABC,
   onExportFrameSequence,
@@ -202,6 +204,17 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
               label="3D Model"
               subtitle="Export as GLTF"
               onPress={onExportGLTF}
+            />
+            <MenuItem
+              icon={
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <path d="M9 3v18M3 9h18" />
+                </svg>
+              }
+              label="N64 Header"
+              subtitle="libdragon C header"
+              onPress={onExportN64}
             />
             <MenuItem
               icon={

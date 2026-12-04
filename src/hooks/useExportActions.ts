@@ -6,6 +6,7 @@ import {
   exportSpriteSheet,
   exportAnimatedGIF,
   exportGLTF,
+  exportN64Header,
   exportAnimationJSON,
   exportAlembicABC,
   exportFrameSequenceGLTF,
@@ -134,8 +135,34 @@ export function useExportActions(
     }
   }, [timeline, canvasState, setLoadingState, onToast]);
 
+  const handleExportN64 = useCallback(async () => {
+    try {
+      const result = exportN64Header(canvasState, { name: "pixvox_model" });
+      if (!result.content) {
+        onToast("No voxels to export!", "warning");
+        return;
+      }
+      await downloadFile(result.content, result.filename, result.mimeType);
+      if (result.overBudget) {
+        onToast(
+          `Exported ${result.filename} — ${result.triangleCount} triangles, over the ${result.maxTris} budget. It will drop frames on hardware.`,
+          "warning"
+        );
+      } else {
+        onToast(`Exported ${result.filename} (${result.triangleCount} triangles)`, "success");
+      }
+    } catch (error) {
+      console.error("Failed to export N64 header:", error);
+      onToast(
+        "N64 export failed: " + (error instanceof Error ? error.message : String(error)),
+        "error"
+      );
+    }
+  }, [canvasState, onToast]);
+
   return {
     handleExportGLTF,
+    handleExportN64,
     handleExportAnimationJSON,
     handleExportAlembicABC,
     handleExportFrameSequence,

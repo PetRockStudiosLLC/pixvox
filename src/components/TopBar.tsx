@@ -23,6 +23,7 @@ interface TopBarProps {
   hasImportedModel: boolean;
   onImportAnimation: (format: "json" | "abc") => void;
   onExportGLTF: () => void;
+  onExportN64: () => void;
   onExportAnimationJSON: () => void;
   onExportAlembicABC: (compress: "delta" | "snapshot") => void;
   onExportFrameSequence: () => void;
@@ -49,6 +50,7 @@ const TopBar: React.FC<TopBarProps> = ({
   hasImportedModel,
   onImportAnimation,
   onExportGLTF,
+  onExportN64,
   onExportAnimationJSON,
   onExportAlembicABC,
   onExportFrameSequence,
@@ -267,6 +269,16 @@ const TopBar: React.FC<TopBarProps> = ({
               className="w-full px-3 py-1.5 text-left text-xs hover:bg-panel-hover flex items-center gap-2"
             >
               <IconExport size={12} /> GLTF (Static)
+            </button>
+            <button
+              onClick={() => {
+                onExportN64();
+                setExportMenuOpen(false);
+              }}
+              className="w-full px-3 py-1.5 text-left text-xs hover:bg-panel-hover flex items-center gap-2"
+              title="libdragon C header — vertex-coloured, greedy-meshed, centred on the origin"
+            >
+              <IconExport size={12} /> N64 Header (.h)
             </button>
             <div className="my-0.5 h-px bg-border" />
             <div className="px-3 py-1 text-[10px] uppercase font-bold text-text-dim">Animation</div>

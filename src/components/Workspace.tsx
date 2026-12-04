@@ -21,6 +21,7 @@ interface WorkspaceProps {
   voxelMode: "fast-draft" | "final-bake";
   setVoxelMode: (mode: "fast-draft" | "final-bake") => void;
   handleExportGLTF: () => void;
+  handleExportN64: () => void;
   handleExportAnimationJSON: () => void;
   handleExportAlembicABC: (compress: "delta" | "snapshot") => void;
   handleExportFrameSequence: () => void;
@@ -73,6 +74,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
   voxelMode,
   setVoxelMode,
   handleExportGLTF,
+  handleExportN64,
   handleExportAnimationJSON,
   handleExportAlembicABC,
   handleExportFrameSequence,
@@ -134,6 +136,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
           hasImportedModel={hasImportedModel}
         onImportAnimation={handleImportAnimation}
         onExportGLTF={handleExportGLTF}
+        onExportN64={handleExportN64}
         onExportAnimationJSON={handleExportAnimationJSON}
         onExportAlembicABC={handleExportAlembicABC}
         onExportFrameSequence={handleExportFrameSequence}

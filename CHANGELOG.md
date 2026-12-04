@@ -34,6 +34,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Removed
+- **GitHub Pages deploy retired.** PixVox is served from the studio site at
+  `petrockstudios.com/tools/pixvox/`, built into that repo's `public/tools/pixvox/`.
+  `deploy-pages.yml` is gone and Pages is disabled, so there is one canonical URL
+  instead of two copies competing for the same search result. `VITE_BASE` stays — it is
+  what makes the same source build for the `/tools/pixvox/` mount.
+
 ---
 
 ## [1.3.0] — 2026-12-03

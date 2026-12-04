@@ -3,8 +3,10 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
-  // Served from a subpath on GitHub Pages (/pixvox/) or under /tools/pixvox later.
-  // Default '/' keeps `npm run dev` and a root deploy working unchanged.
+  // The tool is served from a subpath on the studio site: petrockstudios.com/tools/pixvox/.
+  // Default '/' keeps `npm run dev` and any root-served build working unchanged.
+  // Deployed from the PRS-Website repo (public/tools/pixvox/), not from here — GitHub
+  // Pages was retired on 2026-12-04 so there is one canonical URL and one copy to serve.
   base: process.env.VITE_BASE || "/",
   server: {
     port: 1235,
